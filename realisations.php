@@ -8,7 +8,7 @@ $meta=artful_page_meta(['title'=>(string)t('works.title'),'description'=>(string
 unset($meta['preload_image']);
 $copy=[
 'fr'=>['Réalisations','Un répertoire de conception','Les produits propres, les outils de production et les sites clients documentés dans notre catalogue.','Rechercher une réalisation','Toutes','Produits propres','Sites clients','Aucun résultat','Contexte','Voir le projet','Archives historiques','Les créations historiques font l’objet d’une restitution distincte.','Domaines et technologies'],
-'en'=>['Work','A design repertoire','Our own products, production tools and client websites documented in the catalogue.','Search projects','All','Own products','Sites clients','No results','Context','View project','Historical archives','Historical creations are documented separately.','Domains and technologies'],
+'en'=>['Work','A design repertoire','Our own products, production tools and client websites documented in the catalogue.','Search projects','All','Own products','Client websites','No results','Context','View project','Historical archives','Historical creations are documented separately.','Domains and technologies'],
 'pt'=>['Realizações','Um repertório de conceção','Produtos próprios, ferramentas de produção e sites de clientes documentados no catálogo.','Pesquisar realizações','Todas','Produtos próprios','Sites de clientes','Sem resultados','Contexto','Ver projeto','Arquivos históricos','As criações históricas são documentadas separadamente.','Domínios e tecnologias']
 ][artful_locale()];
 $items=artful_catalog()['items']??[];
