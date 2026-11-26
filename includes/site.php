@@ -287,12 +287,16 @@ function artful_render_head(array $meta, ?array $jsonLd = null): void
 <link rel="apple-touch-icon" href="<?= artful_e(artful_asset('images/apple-touch-icon.png')) ?>">
 <link rel="manifest" href="<?= artful_e(artful_asset('site.webmanifest')) ?>">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="<?= artful_e(artful_url('sitemap.xml')) ?>">
+<?php if (artful_route_name() === 'home'): ?>
+<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-home.css')) ?>?v=nx02">
+<?php else: ?>
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-tokens.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-2.0.0.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-i18n.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-premium.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-2.2.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-nx.css')) ?>?v=nx01">
+<?php endif; ?>
 <?php if ($jsonLd !== null): ?>
 <script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) ?></script>
 <?php endif;
