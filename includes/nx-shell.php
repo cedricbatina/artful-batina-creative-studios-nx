@@ -20,7 +20,7 @@ function nx_icon(string $name): string {
  ]; return '<svg class="nx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'.($paths[$name]??$paths['arrow']).'</svg>';
 }
 function nx_rail(): void {
- $labels=['fr'=>['Le fondateur','Publications','Navigation principale'],'en'=>['The founder','Publications','Main navigation'],'pt'=>['O fundador','Publicações','Navegação principal']][artful_locale()];
+ $labels=['fr'=>['Cédric Batina','Publications','Navigation principale'],'en'=>['Cédric Batina','Publications','Main navigation'],'pt'=>['Cédric Batina','Publicações','Navegação principal']][artful_locale()];
  $nav=[['home','home',(string)t('common.nav.home')],['studio','grid',(string)t('common.nav.studio')],['works','work',(string)t('common.nav.works')],['about','person',$labels[0]],['library','book',$labels[1]],['contact','mail',(string)t('common.nav.contact')]];
  ?>
  <aside class="nx-rail">

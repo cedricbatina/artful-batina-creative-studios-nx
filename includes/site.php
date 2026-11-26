@@ -174,7 +174,7 @@ function artful_schema_graph(array $extra = []): array
             '@type' => 'Person',
             '@id' => $personId,
             'name' => 'Cédric Batina',
-            'jobTitle' => 'Fondateur',
+            'jobTitle' => 'Concepteur, développeur, auteur et formateur',
             'url' => artful_absolute_route('about', artful_locale()),
             'image' => artful_portrait_url('studio', '960'),
             'worksFor' => ['@id' => $orgId],
@@ -287,8 +287,8 @@ function artful_render_head(array $meta, ?array $jsonLd = null): void
 <link rel="apple-touch-icon" href="<?= artful_e(artful_asset('images/apple-touch-icon.png')) ?>">
 <link rel="manifest" href="<?= artful_e(artful_asset('site.webmanifest')) ?>">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="<?= artful_e(artful_url('sitemap.xml')) ?>">
-<?php if (in_array(artful_route_name(), ['home','works'], true)): ?>
-<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-home.css')) ?>?v=nx03">
+<?php if (in_array(artful_route_name(), ['home','works','contact','library','about'], true)): ?>
+<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-home.css')) ?>?v=nx04">
 <?php else: ?>
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-tokens.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-2.0.0.css')) ?>?v=<?= ARTFUL_VERSION ?>">
