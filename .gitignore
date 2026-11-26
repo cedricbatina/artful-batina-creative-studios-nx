@@ -26,8 +26,8 @@ signup.php
 profile.php*
 private-access.php
 database_connexion.php
-header.php
-footer.php
+/header.php
+/footer.php
 banner.php
 functions.php
 social_links.php

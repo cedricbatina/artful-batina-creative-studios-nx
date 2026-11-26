@@ -25,4 +25,4 @@ $jsonLd=artful_schema_graph([
         'serviceType'=>['Ingénierie numérique','Développement de plateformes','Édition numérique','Automatisation'],
     ],
 ]);
-?><!doctype html><html lang="<?= artful_locale() ?>"><head><?php artful_render_head($meta,$jsonLd); ?></head><body><?php require __DIR__.'/includes/header.php'; ?><main id="main-content"><?= $body ?></main><?php require __DIR__.'/includes/footer.php'; ?></body></html>
+?><!doctype html><html lang="<?= artful_locale() ?>"><head><?php artful_render_head($meta,$jsonLd); ?></head><body class="nx-home"><?php require __DIR__.'/includes/header.php'; ?><main id="main-content"><?= $body ?></main><?php require __DIR__.'/includes/footer.php'; ?></body></html>

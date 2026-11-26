@@ -54,8 +54,8 @@ function artful_creative_studios_section(bool $compact = false): string
 
     if ($compact) {
         $html = '<div class="creative-poles creative-poles--compact"><div class="creative-poles__grid">';
-        foreach ($copy['poles'] as [$name, $desc]) {
-            $html .= '<article class="creative-pole"><h3>' . artful_e($name) . '</h3><p>' . artful_e($desc) . '</p></article>';
+        foreach ($copy['poles'] as $index => [$name, $desc]) {
+            $html .= '<article class="creative-pole"><span class="nx-pole-index" aria-hidden="true">' . sprintf('%02d', $index + 1) . '</span><h3>' . artful_e($name) . '</h3><p>' . artful_e($desc) . '</p></article>';
         }
         return $html . '</div></div>';
     }

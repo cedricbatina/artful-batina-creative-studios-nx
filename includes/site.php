@@ -292,6 +292,7 @@ function artful_render_head(array $meta, ?array $jsonLd = null): void
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-i18n.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-premium.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-2.2.css')) ?>?v=<?= ARTFUL_VERSION ?>">
+<link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-nx.css')) ?>?v=nx01">
 <?php if ($jsonLd !== null): ?>
 <script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) ?></script>
 <?php endif;
@@ -300,7 +301,7 @@ function artful_render_head(array $meta, ?array $jsonLd = null): void
 /** Routes nav primaire — « Le studio » et « À propos » = footer. */
 function artful_primary_nav_routes(): array
 {
-    return ['home', 'works', 'contact'];
+    return ['home', 'studio', 'works', 'about', 'contact'];
 }
 
 function artful_nav_active(string $route): string
