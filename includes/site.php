@@ -87,9 +87,9 @@ function artful_asset(string $path): string
 function artful_logo_url(): string
 {
     $candidates = [
+        'images/official_logo_@bc_transparent_.png',
         'images/pictures/official_logo_transparent.png',
         'images/pictures/official_logo_@bc_transparent.png',
-        'images/official_logo_@bc_transparent_.png',
     ];
     foreach ($candidates as $path) {
         if (is_file(dirname(__DIR__) . '/' . $path)) {
@@ -288,7 +288,7 @@ function artful_render_head(array $meta, ?array $jsonLd = null): void
 <link rel="manifest" href="<?= artful_e(artful_asset('site.webmanifest')) ?>">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="<?= artful_e(artful_url('sitemap.xml')) ?>">
 <?php if (in_array(artful_route_name(), ['home','works','contact','library','about'], true)): ?>
-<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-home.css')) ?>?v=nx04">
+<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-home.css')) ?>?v=nx05">
 <?php else: ?>
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-tokens.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-2.0.0.css')) ?>?v=<?= ARTFUL_VERSION ?>">
