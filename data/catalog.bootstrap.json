@@ -1,5 +1,5 @@
 {
-  "version": "2026-09-18-sc0011-delta",
+  "version": "2026-11-27-public-value",
   "stats": [
     {
       "key": "platforms",
@@ -73,9 +73,9 @@
         "pt": "Longoka"
       },
       "summary": {
-        "fr": "Académie panafricaine de sciences et lettres — parcours structurés (langues, écritures), LMS, édition et paiements Mollie.",
-        "en": "Pan-African academy of sciences and letters — structured paths (languages, writing systems), LMS, publishing and Mollie payments.",
-        "pt": "Academia pan-africana — percursos estruturados, LMS, edição e pagamentos Mollie."
+        "fr": "Académie numérique de sciences et lettres : cours structurés, exercices, évaluations, immersions et ressources pédagogiques. Une plateforme qui accompagne l’apprentissage et la transmission des savoirs.",
+        "en": "Digital academy of sciences and humanities: structured courses, exercises, assessments, immersion programmes and learning resources.",
+        "pt": "Academia digital de ciências e letras: cursos estruturados, exercícios, avaliações, imersões e recursos pedagógicos."
       },
       "challenge": {
         "fr": "Structurer des parcours longs, multilingues et durables — pas un catalogue de vidéos.",
@@ -86,30 +86,27 @@
         "Nuxt",
         "Node.js",
         "MySQL",
-        "Mollie",
+        "Stripe",
         "Brevo"
       ],
       "highlights": {
         "fr": [
-          "Architecture LMS",
-          "Back-office éditorial",
-          "i18n",
-          "Commerce Mollie",
-          "Automatisations"
+          "Parcours de formation",
+          "Progression pédagogique",
+          "Livres et supports",
+          "Boutique intégrée"
         ],
         "en": [
-          "LMS architecture",
-          "Editorial back-office",
-          "i18n",
-          "Mollie commerce",
-          "Automations"
+          "Learning pathways",
+          "Learning progress",
+          "Books and resources",
+          "Integrated shop"
         ],
         "pt": [
-          "Arquitetura LMS",
-          "Back-office editorial",
-          "i18n",
-          "Comércio Mollie",
-          "Automações"
+          "Percursos formativos",
+          "Progressão pedagógica",
+          "Livros e recursos",
+          "Loja integrada"
         ]
       },
       "productUrl": "https://longoka.com",
@@ -118,7 +115,8 @@
       "merchant": false,
       "featured": true,
       "status": "live",
-      "year": 2020
+      "year": 2020,
+      "publicRole": "public"
     },
     {
       "id": "lexikongo",
@@ -130,9 +128,9 @@
         "pt": "Lexikongo"
       },
       "summary": {
-        "fr": "Plateforme lexicale — collecte, structuration de données, moteur de recherche et déploiement multilingue.",
-        "en": "Lexical platform — data collection, structuring, search engine and multilingual deployment.",
-        "pt": "Plataforma lexical — recolha, estruturação de dados, pesquisa e implantação multilingue."
+        "fr": "Dictionnaire numérique kikongo–français–anglais, consultable en ligne, qui facilite la recherche de mots et l’accès au patrimoine lexical. Un outil pour les apprenants, locuteurs, enseignants et chercheurs.",
+        "en": "Online Kikongo–French–English dictionary for vocabulary search and access to lexical heritage, supporting learners, speakers, teachers and researchers.",
+        "pt": "Dicionário digital kikongo–francês–inglês para pesquisa de vocabulário e acesso ao património lexical, destinado a estudantes, falantes, professores e investigadores."
       },
       "challenge": {
         "fr": "Modéliser des données lexicales, recherche et déploiement Lexi*.",
@@ -147,19 +145,19 @@
       ],
       "highlights": {
         "fr": [
-          "Moteur lexical",
-          "Données structurées",
-          "Multilingue"
+          "Recherche lexicale",
+          "Corpus et dictionnaires",
+          "Contributions linguistiques"
         ],
         "en": [
-          "Lexical engine",
-          "Structured data",
-          "Multilingual"
+          "Vocabulary search",
+          "Corpora and dictionaries",
+          "Language contributions"
         ],
         "pt": [
-          "Motor lexical",
-          "Dados estruturados",
-          "Multilingue"
+          "Pesquisa lexical",
+          "Corpora e dicionários",
+          "Contribuições linguísticas"
         ]
       },
       "productUrl": "https://lexikongo.fr",
@@ -168,7 +166,8 @@
       "merchant": false,
       "featured": true,
       "status": "live",
-      "year": 2021
+      "year": 2021,
+      "publicRole": "public"
     },
     {
       "id": "madizi",
@@ -180,9 +179,9 @@
         "pt": "Madizi"
       },
       "summary": {
-        "fr": "Architecture d’une plateforme de mémoire familiale multilingue — publication digne et relais professionnels.",
-        "en": "Multilingual family memory platform architecture — dignified publishing and professional relays.",
-        "pt": "Arquitetura de plataforma de memória familiar multilingue — publicação digna e relés profissionais."
+        "fr": "Service numérique de publication et de partage d’annonces de décès et d’informations funéraires. Il permet aux familles, communautés et professionnels de centraliser les informations de cérémonie et de les transmettre avec dignité.",
+        "en": "Digital service for publishing and sharing death notices and funeral information, helping families, communities and professionals centralise and communicate ceremony details with dignity.",
+        "pt": "Serviço digital de publicação e partilha de avisos de óbito e informações funerárias, destinado a famílias, comunidades e profissionais."
       },
       "challenge": {
         "fr": "Dignité, multilingue, relais professionnels — pas une plateforme d'annonces générique.",
@@ -192,23 +191,25 @@
       "stack": [
         "Nuxt",
         "MySQL",
-        "Mollie"
+        "Stripe",
+        "PayPal",
+        "S3"
       ],
       "highlights": {
         "fr": [
-          "UX sensible",
-          "Pages mémorielles",
-          "Offre pro"
+          "Annonces et cérémonies",
+          "Pages mémorielles et archives",
+          "Offres pour les professionnels"
         ],
         "en": [
-          "Sensitive UX",
-          "Memorial pages",
-          "Pro offering"
+          "Notices and ceremonies",
+          "Memorial pages and archives",
+          "Professional plans"
         ],
         "pt": [
-          "UX sensível",
-          "Páginas memoriais",
-          "Oferta pro"
+          "Avisos e cerimónias",
+          "Páginas memoriais e arquivos",
+          "Ofertas profissionais"
         ]
       },
       "productUrl": "https://madizi.com",
@@ -217,7 +218,8 @@
       "merchant": false,
       "featured": true,
       "status": "live",
-      "year": 2023
+      "year": 2023,
+      "publicRole": "public"
     },
     {
       "id": "tala-radar",
@@ -229,14 +231,9 @@
         "pt": "Tala Radar"
       },
       "summary": {
-        "fr": "Outils d’aide à la décision — veille, filtrage, qualification IA et pipelines CRM.",
-        "en": "Decision-support tools — intelligence, filtering, AI qualification and CRM pipelines.",
-        "pt": "Ferramentas de apoio à decisão — vigilância, filtragem, qualificação IA e pipelines CRM."
-      },
-      "challenge": {
-        "fr": "Signaux, prospects, pipelines IA et gouvernance documentaire.",
-        "en": "Signals, prospects, AI pipelines and document governance.",
-        "pt": "Sinais, prospects, pipelines IA."
+        "fr": "Application de veille stratégique et de prospection qui rassemble les signaux, qualifie les opportunités et organise le suivi des contacts. Un outil opérationnel de pilotage de nos activités, illustrant notre savoir-faire en automatisation métier.",
+        "en": "Strategic intelligence and prospecting application that consolidates signals, qualifies opportunities and tracks contacts. An operational tool demonstrating our business automation capabilities.",
+        "pt": "Aplicação de inteligência estratégica e prospeção que reúne sinais, qualifica oportunidades e acompanha contactos. Uma ferramenta operacional de automação empresarial."
       },
       "stack": [
         "Nuxt",
@@ -246,28 +243,28 @@
       ],
       "highlights": {
         "fr": [
-          "Veille automatisée",
-          "Pipelines IA",
-          "Intégration BATINA OS"
+          "Veille et opportunités",
+          "Qualification assistée",
+          "Suivi des prospects"
         ],
         "en": [
-          "Automated radar",
-          "AI pipelines",
-          "BATINA OS integration"
+          "Intelligence and opportunities",
+          "Assisted qualification",
+          "Prospect tracking"
         ],
         "pt": [
-          "Radar automatizado",
-          "Pipelines IA",
-          "Integração BATINA OS"
+          "Inteligência e oportunidades",
+          "Qualificação assistida",
+          "Acompanhamento de contactos"
         ]
       },
-      "productUrl": "https://tala-radar.vercel.app",
       "productHost": "batina-media",
-      "availability": "trial",
+      "availability": "internal",
       "merchant": false,
       "featured": true,
-      "status": "preview",
-      "year": 2025
+      "status": "live",
+      "year": 2025,
+      "publicRole": "internal"
     },
     {
       "id": "lunungu",
@@ -279,9 +276,9 @@
         "pt": "Lunungu"
       },
       "summary": {
-        "fr": "Hub de pilotage : journal, todos, automatisations et orchestration du travail numérique.",
-        "en": "Orchestration hub: journal, todos, automations.",
-        "pt": "Hub de pilotagem: diário, todos, automações."
+        "fr": "Application de gestion du travail et des décisions : journal, tâches et automatisations pour organiser et suivre les activités numériques.",
+        "en": "Work and decision management application: journal, tasks and automation to organise and track digital activities.",
+        "pt": "Aplicação de gestão do trabalho e decisões: diário, tarefas e automações."
       },
       "stack": [
         "Nuxt",
@@ -289,28 +286,28 @@
       ],
       "highlights": {
         "fr": [
-          "Workflow fondateur",
-          "Journal & todos",
-          "Connecteurs inter-apps"
+          "Journal",
+          "Gestion des tâches",
+          "Automatisations"
         ],
         "en": [
-          "Founder workflow",
-          "Journal & todos",
-          "Inter-app connectors"
+          "Journal",
+          "Task management",
+          "Automation"
         ],
         "pt": [
-          "Workflow fundador",
-          "Diário & todos",
-          "Conectores inter-apps"
+          "Diário",
+          "Gestão de tarefas",
+          "Automação"
         ]
       },
-      "productUrl": "https://lunungu.vercel.app",
       "productHost": "batina-media",
       "availability": "internal",
       "merchant": false,
-      "featured": false,
+      "featured": true,
       "status": "preview",
-      "year": 2025
+      "year": 2025,
+      "publicRole": "internal"
     },
     {
       "id": "sonekeno",
@@ -322,9 +319,9 @@
         "pt": "Sonekeno"
       },
       "summary": {
-        "fr": "Espace de structuration narrative : scènes, personnages, versions, univers.",
-        "en": "Narrative structuring workspace.",
-        "pt": "Espaço de estruturação narrativa."
+        "fr": "Environnement numérique de création narrative : organisation des œuvres, personnages, scènes, chronologies et univers. Il accompagne notamment la conception de la saga Les Derniers Léopards.",
+        "en": "Digital narrative creation environment for organising works, characters, scenes, timelines and story worlds, including the development of Les Derniers Léopards.",
+        "pt": "Ambiente digital de criação narrativa para organizar obras, personagens, cenas, cronologias e universos, incluindo Les Derniers Léopards."
       },
       "stack": [
         "Nuxt",
@@ -332,25 +329,29 @@
       ],
       "highlights": {
         "fr": [
-          "Modèle de données narratif",
-          "Versions & univers"
+          "Univers narratifs",
+          "Personnages et chronologies",
+          "Organisation des manuscrits"
         ],
         "en": [
-          "Narrative data model",
-          "Versions & worlds"
+          "Story worlds",
+          "Characters and timelines",
+          "Manuscript organisation"
         ],
         "pt": [
-          "Modelo narrativo",
-          "Versões & universos"
+          "Universos narrativos",
+          "Personagens e cronologias",
+          "Organização de manuscritos"
         ]
       },
       "productUrl": "https://sonekeno.vercel.app",
       "productHost": "batina-media",
       "availability": "trial",
       "merchant": false,
-      "featured": false,
-      "status": "preview",
-      "year": 2025
+      "featured": true,
+      "status": "live",
+      "year": 2025,
+      "publicRole": "production"
     },
     {
       "id": "editorial-pipeline",
@@ -362,36 +363,31 @@
         "pt": "Cadeia editorial automatizada"
       },
       "summary": {
-        "fr": "Données structurées (cours, lexiques, packs pédagogiques, contenus métier…) → base de données → JSX InDesign → PDF professionnel → livres, cahiers, jeux et papeterie.",
-        "en": "Structured data (courses, lexicons, learning packs, business content…) → database → InDesign JSX → professional PDF → books, notebooks, games and stationery.",
-        "pt": "Dados estruturados (cursos, léxicos, packs pedagógicos…) → base de dados → JSX InDesign → PDF profissional → livros, cadernos, jogos e papelaria."
-      },
-      "challenge": {
-        "fr": "Industrialiser l’édition à partir de sources hétérogènes — pas uniquement du HTML — sans sacrifier la qualité typographique.",
-        "en": "Industrialise publishing from heterogeneous sources — not HTML only — without sacrificing typographic quality.",
-        "pt": "Industrializar edição a partir de fontes heterogéneas — não só HTML — com qualidade tipográfica."
+        "fr": "Production éditoriale numérique et imprimée : livres, cahiers, jeux, papeterie et documents professionnels. Nos générateurs transforment les contenus structurés en publications composées, grâce à des chaînes InDesign/JSX et PDF.",
+        "en": "Digital and print publishing: books, workbooks, games, stationery and professional documents. Our generators turn structured content into designed publications using InDesign/JSX and PDF workflows.",
+        "pt": "Produção editorial digital e impressa: livros, cadernos, jogos, papelaria e documentos profissionais, com geração a partir de conteúdos estruturados em InDesign/JSX e PDF."
       },
       "stack": [
         "InDesign",
         "JSX",
         "PDF",
-        "Données structurées"
+        "SQL"
       ],
       "highlights": {
         "fr": [
-          "Générateurs de livres & cahiers",
-          "Papeterie Longoka (/stationeries)",
-          "Ouvrage partenaire (/stationery/…)"
+          "Ouvrages publiés",
+          "Composition automatisée",
+          "Supports pédagogiques et imprimés"
         ],
         "en": [
-          "Book & notebook generators",
-          "Longoka stationery (/stationeries)",
-          "Partner book (/stationery/…)"
+          "Published books",
+          "Automated typesetting",
+          "Learning and print materials"
         ],
         "pt": [
-          "Geradores de livros & cadernos",
-          "Papelaria Longoka (/stationeries)",
-          "Obra parceira (/stationery/…)"
+          "Livros publicados",
+          "Composição automatizada",
+          "Materiais pedagógicos e impressos"
         ]
       },
       "productUrl": "https://longoka.com/stationeries",
@@ -401,7 +397,8 @@
       "merchant": false,
       "featured": true,
       "status": "live",
-      "year": 2024
+      "year": 2024,
+      "publicRole": "production"
     },
     {
       "id": "longoka-games-engines",
@@ -413,13 +410,14 @@
         "pt": "Motores Longoka Games"
       },
       "summary": {
-        "fr": "Génération de jeux éducatifs (wordsearch, crosswords, dominos…) — pipeline Java interne (Longoka Games).",
-        "en": "Educational game generation (wordsearch, crosswords, dominos…) — internal Java pipeline (Longoka Games).",
-        "pt": "Geração de jogos educativos — pipeline Java interno (Longoka Games)."
+        "fr": "Jeux éducatifs numériques et imprimables : mots mêlés, mots croisés, mots fléchés, anagrammes et dominos. Nos moteurs exploitent les données lexicales pour produire des activités de pratique et des collections éditoriales.",
+        "en": "Digital and printable educational games: word searches, crosswords, arrowwords, anagrams and dominoes. Our engines turn lexical data into practice activities and publishing collections.",
+        "pt": "Jogos educativos digitais e imprimíveis: sopas de letras, palavras cruzadas, anagramas e dominós. Os motores transformam dados lexicais em atividades e coleções editoriais."
       },
       "stack": [
         "Java",
-        "Automatisations"
+        "MySQL",
+        "InDesign"
       ],
       "productHost": "longoka",
       "productUrl": "https://longoka.com/games",
@@ -427,7 +425,25 @@
       "merchant": false,
       "featured": true,
       "status": "live",
-      "year": 2022
+      "year": 2022,
+      "highlights": {
+        "fr": [
+          "Jeux interactifs",
+          "Génération de grilles",
+          "Collections et packs pédagogiques"
+        ],
+        "en": [
+          "Interactive games",
+          "Puzzle generation",
+          "Learning collections and packs"
+        ],
+        "pt": [
+          "Jogos interativos",
+          "Geração de grelhas",
+          "Coleções e conjuntos pedagógicos"
+        ]
+      },
+      "publicRole": "production"
     },
     {
       "id": "kikongo-language-engines",
@@ -439,48 +455,39 @@
         "pt": "Motores linguísticos kikongo"
       },
       "summary": {
-        "fr": "Noyaux déterministes (conjugaison, préfixes / classes, nombres) + batteries de tests automatisés — architecture de preuve avant exposition publique.",
-        "en": "Deterministic cores (conjugation, noun prefixes/classes, numbers) + automated test suites — proof architecture before public exposure.",
-        "pt": "Núcleos determinísticos (conjugação, prefixos/classes, números) + suites de testes — arquitetura de prova antes da exposição pública."
-      },
-      "challenge": {
-        "fr": "Exposer la puissance pédagogique sans livrer le savoir complet ni des démos HTML jetables — vues Nuxt, quotas, contributions tracées.",
-        "en": "Show pedagogical power without shipping the full IP or throwaway HTML demos — Nuxt views, quotas, traced contributions.",
-        "pt": "Mostrar poder pedagógico sem entregar o IP completo nem demos HTML descartáveis."
+        "fr": "Trois moteurs linguistiques autonomes formalisent les règles du kikongo : conjugaison, préfixes et classes nominales, formation des nombres. Des actifs logiciels conçus pour enrichir l’enseignement, les outils lexicographiques et les applications linguistiques.",
+        "en": "Three independent language engines formalise Kikongo rules: conjugation, noun prefixes and classes, and number formation. Software assets designed to enrich teaching, dictionaries and language applications.",
+        "pt": "Três motores linguísticos autónomos formalizam regras do kikongo: conjugação, prefixos e classes nominais, formação de números. Ativos de software destinados ao ensino e às aplicações linguísticas."
       },
       "stack": [
         "Node.js",
-        "ESM",
-        "Vitest/npm test",
-        "Nuxt (cible)"
+        "JavaScript",
+        "Vitest"
       ],
       "highlights": {
         "fr": [
-          "3 moteurs indépendants",
-          "Tests d’or reproductibles",
-          "Console pédagogique (cible Nuxt)",
-          "Contribution utilisateur bornée"
+          "Conjugaison",
+          "Classes nominales et préfixes",
+          "Nombres"
         ],
         "en": [
-          "3 independent engines",
-          "Reproducible gold tests",
-          "Teaching console (Nuxt target)",
-          "Bounded user contribution"
+          "Conjugation",
+          "Noun classes and prefixes",
+          "Numbers"
         ],
         "pt": [
-          "3 motores independentes",
-          "Testes de ouro",
-          "Consola pedagógica (Nuxt)",
-          "Contribuição limitada"
+          "Conjugação",
+          "Classes nominais e prefixos",
+          "Números"
         ]
       },
-      "productUrl": "https://batina-media.com",
       "productHost": "batina-media",
-      "availability": "trial",
+      "availability": "internal",
       "merchant": false,
       "featured": true,
-      "status": "preview",
-      "year": 2026
+      "status": "implemented",
+      "year": 2026,
+      "publicRole": "engine"
     },
     {
       "id": "monica-labonia",
