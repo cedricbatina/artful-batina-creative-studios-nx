@@ -131,10 +131,7 @@ function artful_schema_graph(array $extra = []): array
     $orgId = $base . '/#organization';
     $personId = $base . '/#person';
     $websiteId = $base . '/#website';
-    $logo = artful_url('images/pictures/official_logo_transparent.png');
-    if (!is_file(dirname(__DIR__) . '/images/pictures/official_logo_transparent.png')) {
-        $logo = artful_url('images/logo_share.png');
-    }
+    $logo = rtrim(artful_base_url(), '/') . '/' . ltrim(str_replace(artful_base_path() . '/', '', artful_logo_url()), '/');
 
     $graph = [
         [
@@ -245,7 +242,7 @@ function artful_render_head(array $meta, ?array $jsonLd = null): void
 <meta name="publisher" content="@rtful Batina Creative Studios">
 <meta name="robots" content="<?= artful_e($meta['robots']) ?>">
 <meta name="googlebot" content="<?= artful_e($meta['robots']) ?>">
-<meta name="theme-color" content="#171717">
+<meta name="theme-color" content="#152b35">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 <meta name="geo.region" content="FR-NAQ">
@@ -288,7 +285,7 @@ function artful_render_head(array $meta, ?array $jsonLd = null): void
 <link rel="manifest" href="<?= artful_e(artful_asset('site.webmanifest')) ?>">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="<?= artful_e(artful_url('sitemap.xml')) ?>">
 <?php if (in_array(artful_route_name(), ['home','works','contact','library','about'], true)): ?>
-<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-home.css')) ?>?v=nx05">
+<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-home.css')) ?>?v=nx06">
 <?php else: ?>
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-tokens.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-2.0.0.css')) ?>?v=<?= ARTFUL_VERSION ?>">
@@ -296,6 +293,7 @@ function artful_render_head(array $meta, ?array $jsonLd = null): void
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-premium.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-2.2.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-nx.css')) ?>?v=nx01">
+<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-shell-legacy.css')) ?>?v=nx06">
 <?php endif; ?>
 <?php if ($jsonLd !== null): ?>
 <script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) ?></script>

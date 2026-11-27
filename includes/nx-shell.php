@@ -26,7 +26,22 @@ function nx_rail(): void {
  <aside class="nx-rail">
  <a class="nx-brand" href="<?= artful_e(artful_route('home')) ?>"><img src="<?= artful_e(artful_logo_url()) ?>" width="56" height="56" alt=""><span><strong>@rtful Batina</strong><small>CREATIVE STUDIOS</small></span></a>
  <nav class="nx-nav" aria-label="<?= artful_e((string)$labels[2]) ?>"><?php foreach($nav as [$route,$icon,$label]): ?><a href="<?= artful_e(artful_route($route)) ?>"<?= $route===artful_route_name()?' aria-current="page"':'' ?>><?= nx_icon($icon) ?><span><?= artful_e($label) ?></span></a><?php endforeach; ?></nav>
- <div class="nx-rail-bottom"><a href="https://batina-media.com">Batina Media <?= nx_icon('external') ?></a><div class="nx-languages"><?php foreach(ARTFUL_SUPPORTED_LOCALES as $lang): ?><a href="<?= artful_e(artful_route(artful_route_name(),$lang)) ?>" lang="<?= $lang ?>" hreflang="<?= $lang ?>"<?= $lang===artful_locale()?' aria-current="true"':'' ?>><?= strtoupper($lang) ?></a><?php endforeach; ?></div></div>
+ <div class="nx-rail-bottom"><details class="nx-more"><summary><?= nx_icon('grid') ?> <?= artful_e(['fr'=>'Informations & ressources','en'=>'Information & resources','pt'=>'Informações e recursos'][artful_locale()]) ?></summary><?php foreach(['method','technologies','resources','partners','press'] as $route): ?><a href="<?= artful_e(artful_route($route)) ?>"<?= $route===artful_route_name()?' aria-current="page"':'' ?>><?= artful_e(['method'=>(string)t('common.footer_method'),'technologies'=>(string)t('common.footer_technologies'),'resources'=>['fr'=>'Ressources','en'=>'Resources','pt'=>'Recursos'][artful_locale()],'partners'=>['fr'=>'Partenaires','en'=>'Partners','pt'=>'Parceiros'][artful_locale()],'press'=>(string)t('common.press')][$route]) ?></a><?php endforeach; ?></details><a href="https://batina-media.com">Batina Media <?= nx_icon('external') ?></a><div class="nx-languages"><?php foreach(ARTFUL_SUPPORTED_LOCALES as $lang): ?><a href="<?= artful_e(artful_route(artful_route_name(),$lang)) ?>" lang="<?= $lang ?>" hreflang="<?= $lang ?>"<?= $lang===artful_locale()?' aria-current="true"':'' ?>><?= strtoupper($lang) ?></a><?php endforeach; ?></div></div>
  </aside>
 <?php
+}
+
+function nx_footer(?string $heading = null, ?string $action = null, string $query = ''): void {
+ $locale=artful_locale();
+ $labels=['fr'=>['Explorer','Informations','Réseaux','Publications','Ressources','Partenaires'],'en'=>['Explore','Information','Networks','Publications','Resources','Partners'],'pt'=>['Explorar','Informações','Redes','Publicações','Recursos','Parceiros']][$locale];
+ $groups=[[$labels[0],['studio'=>(string)t('common.nav.studio'),'works'=>(string)t('common.nav.works'),'about'=>'Cédric Batina','library'=>$labels[3],'method'=>(string)t('common.footer_method')]],[$labels[1],['resources'=>$labels[4],'technologies'=>(string)t('common.footer_technologies'),'partners'=>$labels[5],'press'=>(string)t('common.press'),'legal'=>(string)t('common.legal'),'privacy'=>(string)t('common.privacy')]]];
+ ?>
+ <footer class="nx-footer nx-footer-common">
+ <?php if($heading!==null): ?><div class="nx-footer-cta"><h2><?= artful_e($heading) ?></h2><a class="nx-action" href="<?= artful_e(artful_route('contact').$query) ?>"><?= artful_e($action??(string)t('common.nav.contact')) ?> <?= nx_icon('mail') ?></a></div><?php endif; ?>
+ <div class="nx-footer-grid"><div class="nx-footer-identity"><img src="<?= artful_e(artful_logo_url()) ?>" width="64" height="69" alt=""><strong>@rtful Batina Creative Studios</strong><a href="mailto:contact@artfulbatinacreativestudios.fr">contact@artfulbatinacreativestudios.fr</a><span>Gradignan · France</span></div>
+ <?php foreach($groups as [$title,$links]): ?><div><h3><?= artful_e($title) ?></h3><ul><?php foreach($links as $route=>$label): ?><li><a href="<?= artful_e(artful_route($route)) ?>"><?= artful_e($label) ?></a></li><?php endforeach; ?></ul></div><?php endforeach; ?>
+ <div><h3><?= artful_e($labels[2]) ?></h3><ul><?php foreach(['Batina Media'=>'https://batina-media.com','LinkedIn'=>'https://linkedin.com/in/cedric-batina-6b17b31a7/','GitHub'=>'https://github.com/cedricbatina'] as $label=>$url): ?><li><a href="<?= artful_e($url) ?>"><?= artful_e($label) ?> <?= nx_icon('external') ?></a></li><?php endforeach; ?></ul></div></div>
+ <div class="nx-footer-bottom"><small>© <?= date('Y') ?> @rtful Batina Creative Studios</small><a href="<?= artful_e(artful_route('contact')) ?>"><?= artful_e((string)t('common.nav.contact')) ?></a></div>
+ </footer>
+ <?php
 }
