@@ -1,0 +1,23 @@
+/* Shared NX and legacy accessibility / reflow safeguards. */
+:focus-visible{outline:3px solid #885132;outline-offset:3px}
+.nx-rail :focus-visible,.nx-footer :focus-visible{outline-color:#f4cb97}
+#main-content:focus{outline:none}
+.nx-main,.nx-main section,.nx-main article,.nx-main header,.nx-main figure,.nx-footer-grid>*{min-width:0}
+.nx-main,.nx-footer-common{overflow-wrap:break-word}
+.nx-footer-common a,.nx-email a{overflow-wrap:anywhere}
+.nx-action,.nx-project>a,.nx-work-link,.nx-languages a,.nx-more a{min-height:44px}
+.nx-languages a{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
+.nx-action{max-width:100%;white-space:normal}
+.nx-file-type{font-size:.8em;white-space:nowrap}
+.nx-results{font-size:.9rem;margin:.5rem 0 1rem}
+.nx-contact-layout input:not([type=checkbox]),.nx-contact-layout select,.nx-contact-layout textarea{border-color:#718087}
+.nx-contact-layout input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#172d36}
+.nx-contact-layout label{line-height:1.5}
+.nx-project:first-child .nx-project-benefits li:before{background:#f4cb97}
+.nx-profile h1{overflow-wrap:anywhere}
+.nx-preview-grid a{min-width:0}
+.nx-preview-grid img,.nx-book-cover img{aspect-ratio:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(forced-colors:active){.nx-action,.nx-nav a[aria-current],.nx-filters button[aria-pressed=true]{border:2px solid ButtonText}.nx-plus::before,.nx-plus::after{background:ButtonText}}
+@media(max-width:720px){.nx-nav a{min-height:44px;font-size:12px}.nx-more summary{min-height:44px}.nx-rail-bottom{gap:8px}.nx-languages{gap:4px}.nx-profile h1{font-size:clamp(42px,12vw,80px)}.nx-contact-layout input:not([type=checkbox]),.nx-contact-layout select,.nx-contact-layout textarea{font-size:16px}.nx-work-tools{flex-direction:column;align-items:stretch}.nx-search{min-width:0}.nx-filters button{flex:1 1 auto}.nx-work-visual .nx-project-logo[data-brand=longoka]{max-width:80%}.nx-spectrum span{min-height:44px}}
+@media(max-width:400px){.nx-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-footer-grid{grid-template-columns:1fr}.nx-preview-grid{gap:8px}.nx-main .nx-section-header{grid-template-columns:1fr}.nx-contact-layout form{padding:16px}.nx-publication-list article{padding:18px}}

@@ -13,6 +13,9 @@ function artful_render_sc_page(string $routeName, string $localeKey): void
     $description = (string)t($localeKey . '.description');
     $meta = artful_page_meta(['title' => $title, 'description' => $description]);
 
+    $pageUrl = artful_absolute_route($routeName, artful_locale());
+    $jsonLd = artful_schema_graph([artful_breadcrumb_jsonld([['name'=>'@rtful Batina Creative Studios','url'=>artful_absolute_route('home',artful_locale())],['name'=>$title,'url'=>$pageUrl]]),['@type'=>'WebPage','@id'=>$pageUrl.'#page','url'=>$pageUrl,'name'=>$title,'description'=>$description,'inLanguage'=>artful_locale()]]);
+    unset($meta['preload_image']);
     $body = (string)t($localeKey . '.body');
     $replacements = [
         ':contact' => artful_route('contact'),
@@ -65,5 +68,5 @@ function artful_render_sc_page(string $routeName, string $localeKey): void
     $body = str_replace(array_keys($replacements), array_values($replacements), $body);
     $body = artful_localize_html($body);
 
-    ?><!doctype html><html lang="<?= artful_locale() ?>"><head><?php artful_render_head($meta); ?></head><body><?php require __DIR__ . '/header.php'; ?><main id="main-content"><?= $body ?></main><?php require __DIR__ . '/footer.php'; ?></body></html><?php
+    ?><!doctype html><html lang="<?= artful_locale() ?>"><head><?php artful_render_head($meta,$jsonLd); ?></head><body><?php require __DIR__ . '/header.php'; ?><main id="main-content" tabindex="-1"><?= $body ?></main><?php require __DIR__ . '/footer.php'; ?></body></html><?php
 }

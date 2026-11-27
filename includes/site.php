@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const ARTFUL_VERSION = '2.2.9';
+const ARTFUL_VERSION = '2.2.10';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
@@ -114,7 +114,7 @@ function artful_page_meta(array $overrides = []): array
     $portraitMeta = artful_portrait_og_meta($portraitKey);
     unset($overrides['portrait']);
 
-    return array_merge([
+    $meta = array_merge([
         'title' => (string)t('meta.default_title'),
         'description' => (string)t('meta.default_description'),
         'canonical' => artful_absolute_route(artful_route_name(), artful_locale()),
@@ -122,6 +122,11 @@ function artful_page_meta(array $overrides = []): array
         'type' => 'website',
         'portrait_key' => $portraitKey,
     ], $portraitMeta, $overrides);
+    $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+    if (!in_array($host, ['www.artfulbatinacreativestudios.fr', 'artfulbatinacreativestudios.fr'], true)) {
+        $meta['robots'] = 'noindex, follow';
+    }
+    return $meta;
 }
 
 /** Graphe Schema.org de base (Organization + Person + WebSite). */
@@ -133,6 +138,7 @@ function artful_schema_graph(array $extra = []): array
     $websiteId = $base . '/#website';
     $logo = rtrim(artful_base_url(), '/') . '/' . ltrim(str_replace(artful_base_path() . '/', '', artful_logo_url()), '/');
 
+    $jobTitles = ['fr'=>'Consultant numérique et développeur full-stack','en'=>'Digital consultant and full-stack developer','pt'=>'Consultor digital e programador full-stack'];
     $graph = [
         [
             '@type' => 'WebSite',
@@ -171,7 +177,7 @@ function artful_schema_graph(array $extra = []): array
             '@type' => 'Person',
             '@id' => $personId,
             'name' => 'Cédric Batina',
-            'jobTitle' => 'Concepteur, développeur, auteur et formateur',
+            'jobTitle' => $jobTitles[artful_locale()],
             'url' => artful_absolute_route('about', artful_locale()),
             'image' => artful_portrait_url('studio', '960'),
             'worksFor' => ['@id' => $orgId],
@@ -181,6 +187,7 @@ function artful_schema_graph(array $extra = []): array
                 'https://longoka.com',
                 'https://lexikongo.fr',
                 'https://madizi.com',
+                'https://github.com/cedricbatina',
             ],
             'knowsAbout' => [
                 'Ingénierie numérique',
@@ -285,7 +292,7 @@ function artful_render_head(array $meta, ?array $jsonLd = null): void
 <link rel="manifest" href="<?= artful_e(artful_asset('site.webmanifest')) ?>">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="<?= artful_e(artful_url('sitemap.xml')) ?>">
 <?php if (in_array(artful_route_name(), ['home','works','contact','library','about'], true)): ?>
-<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-home.css')) ?>?v=nx11">
+<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-home.css')) ?>?v=nx12">
 <?php else: ?>
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-tokens.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-2.0.0.css')) ?>?v=<?= ARTFUL_VERSION ?>">
@@ -293,10 +300,11 @@ function artful_render_head(array $meta, ?array $jsonLd = null): void
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-premium.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-2.2.css')) ?>?v=<?= ARTFUL_VERSION ?>">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-nx.css')) ?>?v=nx01">
-<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-shell-legacy.css')) ?>?v=nx11">
+<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-shell-legacy.css')) ?>?v=nx12">
 <?php endif; ?>
+<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-accessibility.css')) ?>?v=nx12">
 <?php if ($jsonLd !== null): ?>
-<script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) ?></script>
+<script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?></script>
 <?php endif;
 }
 

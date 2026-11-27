@@ -18,11 +18,17 @@ $routes = [
     'works' => ['changefreq' => 'weekly', 'priority' => '0.9', 'image' => 'gesture'],
     'studio' => ['changefreq' => 'monthly', 'priority' => '0.8', 'image' => 'gesture'],
     'contact' => ['changefreq' => 'monthly', 'priority' => '0.8', 'image' => 'studio'],
+    'services' => ['changefreq'=>'monthly','priority'=>'0.8','image'=>null],
+    'partners' => ['changefreq'=>'monthly','priority'=>'0.7','image'=>null],
+    'assets' => ['changefreq'=>'monthly','priority'=>'0.7','image'=>null],
+    'library' => ['changefreq'=>'weekly','priority'=>'0.9','image'=>null],
+    'resources' => ['changefreq'=>'monthly','priority'=>'0.7','image'=>null],
+    'technologies' => ['changefreq'=>'monthly','priority'=>'0.7','image'=>null],
+    'method' => ['changefreq'=>'monthly','priority'=>'0.7','image'=>null],
     'legal' => ['changefreq' => 'yearly', 'priority' => '0.2', 'image' => null],
     'privacy' => ['changefreq' => 'yearly', 'priority' => '0.2', 'image' => null],
 ];
 
-$lastmod = gmdate('Y-m-d');
 $host = 'https://www.artfulbatinacreativestudios.fr';
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
@@ -36,7 +42,6 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 ?>
   <url>
     <loc><?= htmlspecialchars($loc, ENT_XML1) ?></loc>
-    <lastmod><?= $lastmod ?></lastmod>
     <changefreq><?= $meta['changefreq'] ?></changefreq>
     <priority><?= $meta['priority'] ?></priority>
 <?php foreach (ARTFUL_SUPPORTED_LOCALES as $alt): ?>

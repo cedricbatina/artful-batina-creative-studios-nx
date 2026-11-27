@@ -17,7 +17,7 @@ function nx_home_render(): void {
  $items=array_values(array_filter(artful_catalog()['items']??[],static fn(array $v):bool=>!empty($v['featured'])));
  nx_rail();
  ?>
- <main id="main-content" class="nx-main">
+ <main id="main-content" class="nx-main" tabindex="-1">
  
  <section class="nx-front" aria-labelledby="nx-title">
  <div class="nx-manifest"><p class="nx-kicker"><?= artful_e((string)t('common.brand_tagline')) ?></p><h1 id="nx-title"><?php foreach($nx['headline'] as $line): ?><span><?= artful_e($line) ?></span><?php endforeach; ?></h1><p class="nx-intro"><?= artful_e($nx['intro']) ?></p><a class="nx-action" href="#disciplines"><?= artful_e($nx['explore']) ?> <?= nx_icon('arrow') ?></a></div>
