@@ -17,7 +17,7 @@ $icons=['longoka'=>'book','lexikongo'=>'research','madizi'=>'person','tala-radar
 $jsonLd=artful_schema_graph([artful_breadcrumb_jsonld([['name'=>'@rtful Batina Creative Studios','url'=>artful_absolute_route('home',artful_locale())],['name'=>$copy[0],'url'=>artful_absolute_route('works',artful_locale())]])]);
 ?><!doctype html><html lang="<?= artful_locale() ?>"><head><?php artful_render_head($meta,$jsonLd); ?></head><body class="nx"><a class="skip" href="#main-content"><?= artful_e((string)t('common.skip')) ?></a><?php nx_rail(); ?>
 <main id="main-content" class="nx-main">
-<div class="nx-edition"><span>ABCS / <?= artful_e($copy[0]) ?></span><span>2011 — <?= date('Y') ?></span></div>
+
 <header class="nx-work-head"><div><p class="nx-kicker">01 / Portfolio</p><h1><?= artful_e($copy[0]) ?></h1><p class="nx-bio"><?= artful_e($copy[1]) ?></p><p><?= artful_e($copy[2]) ?></p></div><div class="nx-work-count"><strong><?= count($items) ?></strong><span><?= artful_e($copy[0]) ?></span><?= nx_icon('work') ?></div></header>
 <section class="nx-work-catalog" aria-label="<?= artful_e($copy[0]) ?>">
 <div class="nx-work-tools" hidden><label class="nx-search"><?= nx_icon('research') ?><input id="nx-search" type="search" placeholder="<?= artful_e($copy[3]) ?>" aria-label="<?= artful_e($copy[3]) ?>"></label><div class="nx-filters" role="group" aria-label="<?= artful_e($copy[0]) ?>"><?php foreach(['all','own','client'] as $i=>$group): ?><button type="button" data-filter="<?= $group ?>" aria-pressed="<?= $i===0?'true':'false' ?>"><?= artful_e($copy[$i+4]) ?></button><?php endforeach; ?></div></div>

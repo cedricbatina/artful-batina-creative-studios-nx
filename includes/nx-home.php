@@ -19,7 +19,7 @@ function nx_home_render(): void {
  nx_rail();
  ?>
  <main id="main-content" class="nx-main">
- <div class="nx-edition"><span><?= artful_e($nx['edition']) ?></span><span>ABCS / N.x.x</span></div>
+ 
  <section class="nx-front" aria-labelledby="nx-title">
  <div class="nx-manifest"><p class="nx-kicker"><?= artful_e((string)t('common.brand_tagline')) ?></p><h1 id="nx-title"><?php foreach($nx['headline'] as $line): ?><span><?= artful_e($line) ?></span><?php endforeach; ?></h1><p class="nx-intro"><?= artful_e($nx['intro']) ?></p><a class="nx-action" href="#disciplines"><?= artful_e($nx['explore']) ?> <?= nx_icon('arrow') ?></a></div>
  <div class="nx-discipline-index" id="disciplines"><h2><?= artful_e($nx['index']) ?></h2><?php foreach($nx['poles'] as $i=>[$label,$desc]): ?><details class="nx-discipline"<?= $i===0?' open':'' ?>><summary><span class="nx-number"><?= sprintf('%02d',$i+1) ?></span><?= nx_icon($icons[$i]) ?><span><?= artful_e($label) ?></span><span class="nx-plus" aria-hidden="true"></span></summary><p><?= artful_e($desc) ?></p></details><?php endforeach; ?></div>

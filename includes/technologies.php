@@ -9,7 +9,7 @@ function artful_technologies_page(): string
     $locale = artful_locale();
     $copy = [
         'fr' => [
-            'value_lead' => 'Nous mobilisons ces technologies pour concevoir des plateformes web, des applications métier, des outils d’automatisation, des systèmes documentaires, des produits éducatifs et des écosystèmes numériques — pas pour afficher une liste de logos.',
+            'value_lead' => 'Nous mobilisons ces technologies pour concevoir des plateformes web, des applications métier, des outils d’automatisation, des systèmes documentaires, des produits éducatifs et des écosystèmes numériques.',
             'expertise_heading' => 'Niveaux de maîtrise',
             'primary_label' => 'Expertise principale (quotidien & production)',
             'primary' => 'PHP · Java · JavaScript · Node.js · Nuxt · MySQL · SQL · HTML5 · CSS3',
@@ -36,14 +36,14 @@ function artful_technologies_page(): string
                 ['Frameworks & runtimes', ['Nuxt', 'Express.js', 'JVM / Java', 'Bootstrap']],
                 ['Bases de données', ['MySQL', 'MariaDB']],
                 ['IA & automatisation', ['OpenAI', 'Cursor AI', 'GitHub Copilot', 'Workflows', 'Agents IA']],
-                ['Paiement & e-commerce', ['Stripe', 'PayPal', 'Google Merchant Center']],
+                ['Paiement & e-commerce', ['Stripe', 'Mollie', 'PayPal', 'Google Merchant Center']],
                 ['Édition numérique', ['Adobe InDesign', 'JSX (ExtendScript)', 'Livres automatisés', 'PDF automatisés']],
                 ['APIs & intégrations', ['REST APIs', 'YouTube', 'Google APIs', 'Brevo', 'OAuth']],
                 ['Internationalisation', ['i18n', 'SEO multilingue', 'UTF-8', 'Unicode']],
             ],
         ],
         'en' => [
-            'value_lead' => 'We use these technologies to design web platforms, business applications, automation tools, document systems, educational products and digital ecosystems — not to display a logo wall.',
+            'value_lead' => 'We use these technologies to design web platforms, business applications, automation tools, document systems, educational products and digital ecosystems.',
             'expertise_heading' => 'Proficiency levels',
             'primary_label' => 'Primary expertise (day-to-day & production)',
             'primary' => 'PHP · Java · JavaScript · Node.js · Nuxt · MySQL · SQL · HTML5 · CSS3',
@@ -70,7 +70,7 @@ function artful_technologies_page(): string
                 ['Frameworks & runtimes', ['Nuxt', 'Express.js', 'JVM / Java', 'Bootstrap']],
                 ['Databases', ['MySQL', 'MariaDB']],
                 ['AI & automation', ['OpenAI', 'Cursor AI', 'GitHub Copilot', 'Workflows', 'AI agents']],
-                ['Payment & e-commerce', ['Stripe', 'PayPal', 'Google Merchant Center']],
+                ['Payment & e-commerce', ['Stripe', 'Mollie', 'PayPal', 'Google Merchant Center']],
                 ['Digital publishing', ['Adobe InDesign', 'JSX (ExtendScript)', 'Automated books', 'Automated PDFs']],
                 ['APIs & integrations', ['REST APIs', 'YouTube', 'Google APIs', 'Brevo', 'OAuth']],
                 ['Internationalisation', ['i18n', 'Multilingual SEO', 'UTF-8', 'Unicode']],
@@ -104,7 +104,7 @@ function artful_technologies_page(): string
                 ['Frameworks & runtimes', ['Nuxt', 'Express.js', 'JVM / Java', 'Bootstrap']],
                 ['Bases de dados', ['MySQL', 'MariaDB']],
                 ['IA & automação', ['OpenAI', 'Cursor AI', 'GitHub Copilot', 'Workflows', 'Agentes IA']],
-                ['Pagamento & e-commerce', ['Stripe', 'PayPal', 'Google Merchant Center']],
+                ['Pagamento & e-commerce', ['Stripe', 'Mollie', 'PayPal', 'Google Merchant Center']],
                 ['Edição digital', ['Adobe InDesign', 'JSX (ExtendScript)', 'Livros automatizados', 'PDFs automatizados']],
                 ['APIs & integrações', ['REST APIs', 'YouTube', 'Google APIs', 'Brevo', 'OAuth']],
                 ['Internacionalização', ['i18n', 'SEO multilingue', 'UTF-8', 'Unicode']],
@@ -113,17 +113,6 @@ function artful_technologies_page(): string
     ][$locale];
 
     $html = '<section class="section section--surface"><div class="site-shell prose"><p class="tech-value-lead">' . artful_e($copy['value_lead']) . '</p></div></section>';
-
-    $html .= '<section class="section"><div class="site-shell"><h2 class="tech-section-title">' . artful_e($copy['expertise_heading']) . '</h2>';
-    $html .= '<div class="tech-expertise-grid"><article class="tech-expertise-card tech-expertise-card--primary"><h3>' . artful_e($copy['primary_label']) . '</h3><p>' . artful_e($copy['primary']) . '</p>';
-    if (!empty($copy['primary_note'])) {
-        $html .= '<p class="tech-expertise-note">' . artful_e($copy['primary_note']) . '</p>';
-    }
-    $html .= '</article><article class="tech-expertise-card"><h3>' . artful_e($copy['complementary_label']) . '</h3><p>' . artful_e($copy['complementary']) . '</p>';
-    if (!empty($copy['complementary_note'])) {
-        $html .= '<p class="tech-expertise-note">' . artful_e($copy['complementary_note']) . '</p>';
-    }
-    $html .= '</article></div></div></section>';
 
     $html .= '<section class="section section--surface"><div class="site-shell"><h2 class="tech-section-title">' . artful_e($copy['pipeline_heading']) . '</h2>';
     $html .= '<p class="tech-pipeline-intro">' . artful_e($copy['pipeline_intro']) . '</p><ol class="tech-pipeline">';

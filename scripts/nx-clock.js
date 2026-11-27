@@ -1,0 +1,2 @@
+/* Adapted from BATINA Tower core/useDateUtils.mjs; Paris time, localized display. */
+(()=>{const locale={fr:'fr-FR',en:'en-GB',pt:'pt-PT'}[document.documentElement.lang]||'fr-FR';const formatter=new Intl.DateTimeFormat(locale,{timeZone:'Europe/Paris',weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});const tick=()=>{const now=new Date();document.querySelectorAll('[data-nx-clock]').forEach(el=>{el.dateTime=now.toISOString();el.textContent=formatter.format(now)})};tick();setInterval(tick,15000)})();
