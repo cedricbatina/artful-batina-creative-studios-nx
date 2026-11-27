@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="lunungu-logo-title">
+  <title id="lunungu-logo-title">Lunungu</title>
+  <defs>
+    <linearGradient id="lunungu-line" x1="1950" y1="1950" x2="3050" y2="3250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a5b4fc"/>
+      <stop offset="0.4" stop-color="#c084fc"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="lunungu-dot" x1="2790" y1="1910" x2="2980" y2="2090" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fef08a"/>
+      <stop offset="0.55" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="lunungu-drop" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#4f46e5" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <!-- Glyphe paku-mpimpita (sans fond, favicon et marque dans la barre). -->
+  <g transform="translate(256,256) scale(0.192) translate(-2480,-2560)" filter="url(#lunungu-drop)">
+    <polyline
+      points="2800,2000 2400,2000 2400,2400 2800,2400 2800,2800 2400,2800 2400,2400"
+      stroke="url(#lunungu-line)"
+      stroke-width="72"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <polyline
+      points="2400,2400 2000,2400 2000,2800 2400,2800 2400,3200 2000,3200"
+      stroke="url(#lunungu-line)"
+      stroke-width="72"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="2880" cy="2000" r="88" fill="url(#lunungu-dot)"/>
+  </g>
+</svg>

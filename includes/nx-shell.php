@@ -46,3 +46,16 @@ function nx_footer(?string $heading = null, ?string $action = null, string $quer
  </footer>
  <?php
 }
+
+function nx_project_mark(array $item, string $fallback='work'): string {
+ $src=$item['brandImage']??'';
+ if(!is_string($src)||$src==='')return nx_icon($fallback);
+ if(str_starts_with($src,'images/projects/'))$src=artful_asset($src);
+ elseif(!str_starts_with($src,'https://'))return nx_icon($fallback);
+ return '<img class="nx-project-logo" src="'.artful_e($src).'" alt="" width="180" height="72" loading="lazy" decoding="async">';
+}
+function nx_project_category(array $item): string {
+ $key=($item['relationship']??'')==='client'?'client':(in_array($item['id']??'', ['editorial-pipeline','longoka-games-engines','kikongo-language-engines'],true)?'creation':'digital');
+ $labels=['fr'=>['client'=>'Réalisation client','creation'=>'Ingénierie & édition','digital'=>'Application & plateforme'],'en'=>['client'=>'Client project','creation'=>'Engineering & publishing','digital'=>'Application & platform'],'pt'=>['client'=>'Projeto de cliente','creation'=>'Engenharia e edição','digital'=>'Aplicação e plataforma']];
+ return $labels[artful_locale()][$key];
+}

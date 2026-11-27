@@ -116,7 +116,8 @@
       "featured": true,
       "status": "live",
       "year": 2020,
-      "publicRole": "public"
+      "publicRole": "public",
+      "brandImage": "https://longoka.com/images/longoka_logo@2x.webp"
     },
     {
       "id": "lexikongo",
@@ -167,7 +168,8 @@
       "featured": true,
       "status": "live",
       "year": 2021,
-      "publicRole": "public"
+      "publicRole": "public",
+      "brandImage": "https://lexikongo.fr/images/lexikongo_true@3x.webp"
     },
     {
       "id": "madizi",
@@ -219,7 +221,8 @@
       "featured": true,
       "status": "live",
       "year": 2023,
-      "publicRole": "public"
+      "publicRole": "public",
+      "brandImage": "https://madizi.com/images/logo-madizi.png"
     },
     {
       "id": "tala-radar",
@@ -264,7 +267,8 @@
       "featured": true,
       "status": "live",
       "year": 2025,
-      "publicRole": "internal"
+      "publicRole": "internal",
+      "brandImage": "images/projects/tala.svg"
     },
     {
       "id": "lunungu",
@@ -307,7 +311,8 @@
       "featured": true,
       "status": "preview",
       "year": 2025,
-      "publicRole": "internal"
+      "publicRole": "internal",
+      "brandImage": "images/projects/lunungu.svg"
     },
     {
       "id": "sonekeno",
@@ -351,7 +356,8 @@
       "featured": true,
       "status": "live",
       "year": 2025,
-      "publicRole": "production"
+      "publicRole": "production",
+      "brandImage": "https://sonekeno.vercel.app/images/logo-sonekeno-mark.png"
     },
     {
       "id": "editorial-pipeline",
