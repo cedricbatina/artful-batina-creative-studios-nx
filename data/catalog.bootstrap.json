@@ -583,6 +583,88 @@
       "status": "preview",
       "year": 2026,
       "relationship": "client"
+    },
+    {
+      "id": "goseneye",
+      "title": {
+        "fr": "Gosen'Eye",
+        "en": "Gosen'Eye",
+        "pt": "Gosen'Eye"
+      },
+      "summary": {
+        "fr": "Site professionnel de production audiovisuelle : portfolio vidéo, navigation par catégories, recherche de réalisations et prise de contact.",
+        "en": "Professional audiovisual production website with video portfolio, category navigation, project search and contact.",
+        "pt": "Site profissional de produção audiovisual com portefólio de vídeos, categorias, pesquisa e contacto."
+      },
+      "stack": [
+        "Nuxt",
+        "Vue",
+        "MySQL"
+      ],
+      "highlights": {
+        "fr": [
+          "Portfolio audiovisuel",
+          "Recherche vidéo",
+          "Présentation des prestations"
+        ],
+        "en": [
+          "Video portfolio",
+          "Video search",
+          "Service presentation"
+        ],
+        "pt": [
+          "Portefólio audiovisual",
+          "Pesquisa de vídeos",
+          "Apresentação de serviços"
+        ]
+      },
+      "productUrl": "https://www.goseneye.com/",
+      "kind": "case_study",
+      "category": "platform",
+      "relationship": "client",
+      "featured": false,
+      "status": "documented"
+    },
+    {
+      "id": "cyrille-plomberie",
+      "title": {
+        "fr": "Ambès Cyrille Plomberie",
+        "en": "Ambès Cyrille Plomberie",
+        "pt": "Ambès Cyrille Plomberie"
+      },
+      "summary": {
+        "fr": "Site professionnel pour une entreprise artisanale de plomberie, chauffage et climatisation : présentation des prestations, réalisations de chantiers et demandes de devis.",
+        "en": "Professional website for a plumbing, heating and air conditioning business: services, completed projects and quote requests.",
+        "pt": "Site profissional de uma empresa de canalização, aquecimento e climatização: serviços, obras realizadas e pedidos de orçamento."
+      },
+      "stack": [
+        "Nuxt",
+        "Vue",
+        "Bootstrap"
+      ],
+      "highlights": {
+        "fr": [
+          "Présentation des métiers",
+          "Galerie de réalisations",
+          "Demandes de devis"
+        ],
+        "en": [
+          "Trade services",
+          "Project gallery",
+          "Quote requests"
+        ],
+        "pt": [
+          "Serviços técnicos",
+          "Galeria de obras",
+          "Pedidos de orçamento"
+        ]
+      },
+      "productUrl": "https://cyrille-plomberie.fr/",
+      "kind": "case_study",
+      "category": "platform",
+      "relationship": "client",
+      "featured": false,
+      "status": "documented"
     }
   ]
 }
