@@ -4,54 +4,64 @@ declare(strict_types=1);
 /**
  * P6 SC-0011 — pôles Creative Studios (pluriel volontaire).
  */
-function artful_creative_studios_section(bool $compact = false): string
+function artful_creative_studios_copy(): array
 {
     $locale = artful_locale();
-    $copy = [
+    return [
         'fr' => [
             'eyebrow' => '@rtful Batina Creative Studios',
-            'title' => 'Sept pôles, une chaîne de conception',
-            'intro' => 'Le pluriel désigne les disciplines réunies dans le même flux — pas une agence web ni une simple société de logiciel.',
+            'title' => 'Neuf disciplines, une ambition commune',
+            'intro' => 'Les Studios réunissent des compétences complémentaires de création, d’ingénierie, de production et de transmission, au service des entreprises, des institutions et des projets culturels.',
             'poles' => [
-                ['Ingénierie numérique', 'Architecture, données, pipelines, APIs, systèmes d’information'],
-                ['Développement logiciel', 'Applications web, back-offices, plateformes SaaS, intégrations'],
-                ['Identité & UX/UI', 'Design, interfaces, parcours utilisateur, accessibilité'],
-                ['Édition numérique', 'Livres, PDF, InDesign JSX, papeterie, chaînes génératrices'],
-                ['Automatisation & IA', 'Workflows, agents, qualification, outils métiers'],
-                ['Audiovisuel & contenus', 'Vidéo, motion, contenus structurés, transmission'],
-                ['Recherche & innovation', 'Prototypage, R&D, expérimentation, veille'],
+                ['Ingénierie numérique', 'Architecture, données et systèmes d’information'],
+                ['Développement logiciel', 'Applications, plateformes et logiciels métiers'],
+                ['Arts graphiques & design', 'Identité visuelle, UX/UI et communication'],
+                ['Édition & publication', 'Livres, composition, impression et papeterie'],
+                ['Automatisation & IA', 'Agents, moteurs et processus intelligents'],
+                ['Audiovisuel & création multimédia', 'Vidéo, animation, motion, son et perspectives cinématographiques'],
+                ['Formation & pédagogie', 'Enseignement, ingénierie pédagogique et jeux éducatifs'],
+                ['Ingénierie des savoirs', 'Linguistique computationnelle, patrimoine et connaissances'],
+                ['Recherche & innovation', 'R&D, expérimentation et nouvelles technologies'],
             ],
         ],
         'en' => [
             'eyebrow' => '@rtful Batina Creative Studios',
-            'title' => 'Seven hubs, one design chain',
-            'intro' => 'The plural brings disciplines into one workflow — not a web agency or software shop alone.',
+            'title' => 'Nine disciplines, one shared ambition',
+            'intro' => 'The Studios bring together complementary expertise in creation, engineering, production and knowledge sharing, serving businesses, institutions and cultural projects.',
             'poles' => [
-                ['Digital engineering', 'Architecture, data, pipelines, APIs, information systems'],
-                ['Software development', 'Web apps, back-offices, SaaS platforms, integrations'],
-                ['Identity & UX/UI', 'Design, interfaces, user journeys, accessibility'],
-                ['Digital publishing', 'Books, PDF, InDesign JSX, stationery, generators'],
-                ['Automation & AI', 'Workflows, agents, qualification, business tools'],
-                ['Audiovisual & content', 'Video, motion, structured content, transmission'],
-                ['Research & innovation', 'Prototyping, R&D, experimentation, intelligence'],
+                ['Digital engineering', 'Architecture, data and information systems'],
+                ['Software development', 'Applications, platforms and business software'],
+                ['Graphic arts & design', 'Visual identity, UX/UI and communication'],
+                ['Publishing & editorial production', 'Books, typesetting, printing and stationery'],
+                ['Automation & AI', 'Agents, engines and intelligent processes'],
+                ['Audiovisual & multimedia creation', 'Video, animation, motion, sound and film development ambitions'],
+                ['Education & pedagogy', 'Teaching, learning design and educational games'],
+                ['Knowledge engineering', 'Computational linguistics, heritage and knowledge'],
+                ['Research & innovation', 'R&D, experimentation and emerging technologies'],
             ],
         ],
         'pt' => [
             'eyebrow' => '@rtful Batina Creative Studios',
-            'title' => 'Sete polos, uma cadeia de conceção',
-            'intro' => 'O plural reúne disciplinas no mesmo fluxo — não apenas uma agência web ou software.',
+            'title' => 'Nove disciplinas, uma ambição comum',
+            'intro' => 'Os Estúdios reúnem competências complementares de criação, engenharia, produção e transmissão de conhecimentos, ao serviço de empresas, instituições e projetos culturais.',
             'poles' => [
-                ['Engenharia digital', 'Arquitetura, dados, pipelines, APIs'],
-                ['Desenvolvimento software', 'Apps web, back-offices, plataformas SaaS'],
-                ['Identidade & UX/UI', 'Design, interfaces, percursos, acessibilidade'],
-                ['Edição digital', 'Livros, PDF, InDesign JSX, papelaria'],
-                ['Automação & IA', 'Workflows, agentes, qualificação'],
-                ['Audiovisual & conteúdos', 'Vídeo, motion, conteúdos estruturados'],
-                ['Investigação & inovação', 'Prototipagem, I&D, experimentação'],
+                ['Engenharia digital', 'Arquitetura, dados e sistemas de informação'],
+                ['Desenvolvimento de software', 'Aplicações, plataformas e software empresarial'],
+                ['Artes gráficas & design', 'Identidade visual, UX/UI e comunicação'],
+                ['Edição & publicação', 'Livros, composição, impressão e papelaria'],
+                ['Automação & IA', 'Agentes, motores e processos inteligentes'],
+                ['Audiovisual & criação multimédia', 'Vídeo, animação, motion, som e perspetivas cinematográficas'],
+                ['Formação & pedagogia', 'Ensino, engenharia pedagógica e jogos educativos'],
+                ['Engenharia do conhecimento', 'Linguística computacional, património e conhecimento'],
+                ['Investigação & inovação', 'I&D, experimentação e novas tecnologias'],
             ],
         ],
     ][$locale];
+}
 
+function artful_creative_studios_section(bool $compact = false): string
+{
+    $copy = artful_creative_studios_copy();
     if ($compact) {
         $html = '<div class="creative-poles creative-poles--compact"><div class="creative-poles__grid">';
         foreach ($copy['poles'] as $index => [$name, $desc]) {

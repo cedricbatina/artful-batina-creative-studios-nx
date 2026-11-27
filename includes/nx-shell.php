@@ -16,6 +16,7 @@ function nx_icon(string $name): string {
  'edition'=>'<rect x="4" y="2" width="16" height="20"/><path d="M8 7h8M8 11h8M8 15h5"/>',
  'automation'=>'<circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/>',
  'film'=>'<rect x="3" y="3" width="18" height="18"/><path d="M7 3v18M17 3v18M3 9h4m-4 6h4m10-6h4m-4 6h4m-11-7 5 4-5 4z"/>',
+ 'education'=>'<path d="m2 9 10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6M22 9v7"/>',
  'research'=>'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M10 7v6M7 10h6"/>'
  ]; return '<svg class="nx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'.($paths[$name]??$paths['arrow']).'</svg>';
 }
