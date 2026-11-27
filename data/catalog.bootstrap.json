@@ -117,7 +117,7 @@
       "status": "live",
       "year": 2020,
       "publicRole": "public",
-      "brandImage": "https://longoka.com/images/longoka_logo@2x.webp"
+      "brandImage": "https://longoka.com/images/longoka_mark_156.png"
     },
     {
       "id": "lexikongo",
@@ -222,7 +222,8 @@
       "status": "live",
       "year": 2023,
       "publicRole": "public",
-      "brandImage": "https://madizi.com/images/logo-madizi.png"
+      "brandImage": "https://madizi.com/images/logo-madizi.png",
+      "brandBackground": "dark"
     },
     {
       "id": "tala-radar",
@@ -538,7 +539,8 @@
       "featured": false,
       "status": "live",
       "year": 2026,
-      "relationship": "client"
+      "relationship": "client",
+      "brandImage": "https://monicalabonia.fr/brand/logo-transparent.png"
     },
     {
       "id": "koongo-edition",
@@ -582,7 +584,8 @@
       "featured": false,
       "status": "preview",
       "year": 2026,
-      "relationship": "client"
+      "relationship": "client",
+      "brandImage": "https://koongo-edition.com/images/logo.png"
     },
     {
       "id": "goseneye",
@@ -623,7 +626,9 @@
       "category": "platform",
       "relationship": "client",
       "featured": false,
-      "status": "documented"
+      "status": "documented",
+      "brandImage": "https://www.goseneye.com/images/Goseneye-dore.png",
+      "brandBackground": "dark"
     },
     {
       "id": "cyrille-plomberie",
