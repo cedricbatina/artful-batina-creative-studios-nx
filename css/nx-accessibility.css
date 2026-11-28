@@ -13,7 +13,7 @@
 .nx-contact-layout input:not([type=checkbox]),.nx-contact-layout select,.nx-contact-layout textarea{border-color:#718087}
 .nx-contact-layout input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#172d36}
 .nx-contact-layout label{line-height:1.5}
-.nx-project:first-child .nx-project-benefits li:before{background:#f4cb97}
+
 .nx-profile h1{overflow-wrap:anywhere}
 .nx-preview-grid a{min-width:0}
 .nx-preview-grid img,.nx-book-cover img{aspect-ratio:auto}
