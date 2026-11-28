@@ -29,3 +29,205 @@
 .tech-pipeline li .nx-content-mark{display:flex;margin:0 auto 8px}.tech-domain .nx-content-mark{margin-bottom:8px}.now-list li .nx-content-mark{width:32px;height:32px;margin:0 10px 0 0}.now-list li .nx-content-mark .nx-icon{width:24px;height:24px}
 .nx-more a .nx-icon{width:16px;height:16px;margin-right:7px}.creative-pole .nx-content-mark{display:flex}.nx-expertise .nx-content-mark{display:flex}
 @media(max-width:520px){.nx-page-mark{width:42px;height:42px;margin-left:8px}.nx-page-mark .nx-icon{width:36px;height:36px}.nx-content-mark .nx-icon{width:28px;height:28px}}
+
+/* ARTFUL PORTFOLIO AND TECHNOLOGY FINAL */
+
+.nx-project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.nx-project-grid > .nx-project:nth-child(n) {
+    grid-column: auto;
+    min-width: 0;
+    min-height: 340px;
+    background: #e4d8c3;
+    color: #172d36;
+    border: 0;
+    padding: clamp(20px, 3vw, 38px);
+}
+
+.nx-project-grid > .nx-project:nth-child(1) {
+    background: #1f4149;
+    color: #fff;
+}
+
+.nx-project-grid > .nx-project:nth-child(2) {
+    background: #d9cab0;
+}
+
+.nx-project-grid > .nx-project:nth-child(3) {
+    background: #dfd1af;
+}
+
+.nx-project-grid > .nx-project:nth-child(4) {
+    background: #cadbd7;
+}
+
+.nx-project-grid > .nx-project:nth-child(5) {
+    background: #ded5e8;
+}
+
+.nx-project-grid > .nx-project:nth-child(6) {
+    background: #d4dfca;
+}
+
+.nx-project-grid > .nx-project:nth-child(7) {
+    background: #e2c7af;
+}
+
+.nx-project-grid > .nx-project .nx-project-identity {
+    background: transparent;
+    border: 0;
+    min-height: 164px;
+    display: grid;
+    place-items: center;
+}
+
+.nx-project-grid > .nx-project .nx-project-logo {
+    background: transparent;
+    object-fit: contain;
+    object-position: center;
+}
+
+.nx-project-grid > .nx-project:first-child
+.nx-project-benefits li::before {
+    background: #e5bf8b;
+}
+
+/* TECHNOLOGIES: VALUE CHAIN */
+
+.tech-pipeline {
+    counter-reset: tech-step;
+    list-style: none;
+    padding: 0;
+    margin: 32px 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tech-pipeline > li {
+    counter-increment: tech-step;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 14px;
+    min-width: 0;
+    min-height: 200px;
+    padding: 24px;
+    background: #e4d8c3;
+    color: #172d36;
+    border: 0;
+    border-bottom: 4px solid #885132;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.tech-pipeline > li::before {
+    content: counter(tech-step, decimal-leading-zero);
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    font: 400 28px Georgia, serif;
+    opacity: .8;
+}
+
+.tech-pipeline > li::after {
+    content: none;
+}
+
+.tech-pipeline > li:nth-child(4n+2) {
+    background: #cadbd7;
+}
+
+.tech-pipeline > li:nth-child(4n+3) {
+    background: #e2c7af;
+}
+
+.tech-pipeline > li:nth-child(4n) {
+    background: #1f4149;
+    color: #fff;
+    border-color: #b78b52;
+}
+
+.tech-pipeline > li .nx-content-mark {
+    color: inherit;
+    margin: 0 0 10px;
+    width: 48px;
+    height: 48px;
+}
+
+.tech-pipeline > li .nx-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.tech-domains {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.tech-domain {
+    min-width: 0;
+    background: #f3eadc;
+    border: 1px solid #cbbba4;
+    border-top: 4px solid #885132;
+    padding: 24px;
+}
+
+.tech-domain:nth-child(3n+2) {
+    background: #e2eae4;
+    border-top-color: #1f4149;
+}
+
+.tech-domain h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+.tech-domain-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.tech-domain-list > li {
+    background: transparent;
+    border: 1px solid #a69e8c;
+    padding: 6px 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
+    .tech-pipeline,
+    .tech-domains {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .nx-project-grid,
+    .tech-pipeline,
+    .tech-domains {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-pipeline > li {
+        min-height: 160px;
+    }
+
+    .nx-project-grid > .nx-project:nth-child(n) {
+        min-height: 0;
+    }
+}
