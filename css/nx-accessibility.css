@@ -233,13 +233,18 @@
 }
 
 /* Technologies: explicit stage structure, scoped to this page. */
-.nx-main .nx-tech-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:28px 0 0;background:transparent}
-.nx-main .nx-tech-flow>.nx-tech-stage{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:14px;padding:clamp(16px,2vw,26px);min-height:220px;border-radius:4px;text-align:left;box-sizing:border-box;font-weight:400;min-width:0}
-.nx-main .nx-tech-flow>.nx-tech-stage::before,.nx-main .nx-tech-flow>.nx-tech-stage::after{content:none;display:none}
+.site-shell .nx-tech-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:28px 0 0;background:transparent}
+.site-shell .nx-tech-flow>.nx-tech-stage{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:14px;padding:clamp(16px,2vw,26px);min-height:220px;border-radius:4px;text-align:left;box-sizing:border-box;font-weight:400;min-width:0}
+.site-shell .nx-tech-flow>.nx-tech-stage::before,.site-shell .nx-tech-flow>.nx-tech-stage::after{content:none;display:none}
 .nx-tech-stage-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid currentColor;padding-bottom:12px}
-.nx-main .nx-tech-stage-head .nx-content-mark{margin:0;color:inherit;width:40px;height:40px}
+.site-shell .nx-tech-stage-head .nx-content-mark{margin:0;color:inherit;width:40px;height:40px}
 .nx-tech-stage-number{font:400 28px/1 Georgia,serif;letter-spacing:-.03em}
-.nx-main .nx-tech-stage h3{font:400 clamp(20px,2vw,28px)/1.15 Georgia,serif;color:inherit;margin:0;overflow-wrap:anywhere}
-.nx-main .nx-tech-stage p{font-size:14px;line-height:1.55;color:inherit;margin:0;overflow-wrap:anywhere}
-@media(max-width:1250px){.nx-main .nx-tech-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){.nx-main .nx-tech-flow{grid-template-columns:1fr}.nx-main .nx-tech-flow>.nx-tech-stage{min-height:0}}
+.site-shell .nx-tech-stage h3{font:400 clamp(20px,2vw,28px)/1.15 Georgia,serif;color:inherit;margin:0;overflow-wrap:anywhere}
+.site-shell .nx-tech-stage p{font-size:14px;line-height:1.55;color:inherit;margin:0;overflow-wrap:anywhere}
+@media(max-width:1250px){.site-shell .nx-tech-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.site-shell .nx-tech-flow{grid-template-columns:1fr}.site-shell .nx-tech-flow>.nx-tech-stage{min-height:0}}
+
+/* Legacy page wrapper is not nx-main; override the old 36rem pipeline cap. */
+.site-shell .tech-pipeline.nx-tech-flow{width:100%;max-width:none;box-sizing:border-box;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));counter-reset:none}
+.site-shell .nx-tech-flow>.nx-tech-stage{width:100%;max-width:none;min-height:220px;align-content:start}
+@media(max-width:720px){.site-shell .tech-pipeline.nx-tech-flow{grid-template-columns:1fr}.site-shell .nx-tech-flow>.nx-tech-stage{min-height:0}}
