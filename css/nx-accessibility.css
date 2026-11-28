@@ -21,3 +21,11 @@
 @media(forced-colors:active){.nx-action,.nx-nav a[aria-current],.nx-filters button[aria-pressed=true]{border:2px solid ButtonText}.nx-plus::before,.nx-plus::after{background:ButtonText}}
 @media(max-width:720px){.nx-nav a{min-height:44px;font-size:12px}.nx-more summary{min-height:44px}.nx-rail-bottom{gap:8px}.nx-languages{gap:4px}.nx-profile h1{font-size:clamp(42px,12vw,80px)}.nx-contact-layout input:not([type=checkbox]),.nx-contact-layout select,.nx-contact-layout textarea{font-size:16px}.nx-work-tools{flex-direction:column;align-items:stretch}.nx-search{min-width:0}.nx-filters button{flex:1 1 auto}.nx-work-visual .nx-project-logo[data-brand=longoka]{max-width:80%}.nx-spectrum span{min-height:44px}}
 @media(max-width:400px){.nx-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-footer-grid{grid-template-columns:1fr}.nx-preview-grid{gap:8px}.nx-main .nx-section-header{grid-template-columns:1fr}.nx-contact-layout form{padding:16px}.nx-publication-list article{padding:18px}}
+
+/* Shared decorative content icons, no remote fonts or runtime dependency. */
+.nx-content-mark,.nx-page-mark{display:inline-flex;align-items:center;justify-content:center;color:#885132;flex:none;vertical-align:middle}
+.nx-content-mark{width:44px;height:44px;margin-bottom:12px}.nx-content-mark .nx-icon{width:32px;height:32px}
+.nx-page-mark{float:right;width:64px;height:64px;margin:0 0 12px 20px}.nx-page-mark .nx-icon{width:56px;height:56px}
+.tech-pipeline li .nx-content-mark{display:flex;margin:0 auto 8px}.tech-domain .nx-content-mark{margin-bottom:8px}.now-list li .nx-content-mark{width:32px;height:32px;margin:0 10px 0 0}.now-list li .nx-content-mark .nx-icon{width:24px;height:24px}
+.nx-more a .nx-icon{width:16px;height:16px;margin-right:7px}.creative-pole .nx-content-mark{display:flex}.nx-expertise .nx-content-mark{display:flex}
+@media(max-width:520px){.nx-page-mark{width:42px;height:42px;margin-left:8px}.nx-page-mark .nx-icon{width:36px;height:36px}.nx-content-mark .nx-icon{width:28px;height:28px}}

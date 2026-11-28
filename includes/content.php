@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/nx-shell.php';
+
 function artful_project_cards(): string
 {
     $data = [
@@ -318,8 +320,8 @@ function artful_expertise_cards(): string
     ][artful_locale()];
 
     $html = '<div class="grid grid-3">';
-    foreach ($data as $p) {
-        $html .= '<article class="card"><h3>' . artful_e($p[0]) . '</h3><p>' . artful_e($p[1]) . '</p></article>';
+    foreach ($data as $i => $p) {
+        $html .= '<article class="card"><span class="nx-content-mark">' . nx_icon(['network','code','automation','edition','education','research'][$i % 6]) . '</span><h3>' . artful_e($p[0]) . '</h3><p>' . artful_e($p[1]) . '</p></article>';
     }
     return $html . '</div>';
 }
@@ -354,8 +356,8 @@ function artful_services_grid(): string
     ][artful_locale()];
 
     $html = '<div class="grid grid-3">';
-    foreach ($data as $p) {
-        $html .= '<article class="card"><h3>' . artful_e($p[0]) . '</h3><p>' . artful_e($p[1]) . '</p></article>';
+    foreach ($data as $i => $p) {
+        $html .= '<article class="card"><span class="nx-content-mark">' . nx_icon(['network','code','automation','edition','education','research'][$i % 6]) . '</span><h3>' . artful_e($p[0]) . '</h3><p>' . artful_e($p[1]) . '</p></article>';
     }
     return $html . '</div>';
 }

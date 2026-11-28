@@ -8,6 +8,7 @@ function artful_render_sc_page(string $routeName, string $localeKey): void
 {
     $GLOBALS['artful_route_name'] = $routeName;
     require_once __DIR__ . '/site.php';
+    require_once __DIR__ . '/nx-shell.php';
 
     $title = (string)t($localeKey . '.title');
     $description = (string)t($localeKey . '.description');
@@ -67,6 +68,13 @@ function artful_render_sc_page(string $routeName, string $localeKey): void
     uksort($replacements, static fn(string $a, string $b): int => strlen($b) <=> strlen($a));
     $body = str_replace(array_keys($replacements), array_values($replacements), $body);
     $body = artful_localize_html($body);
+    // The existing localized header keeps its text; the mark is decorative.
+    $body = preg_replace_callback('~(<header class="page-hero"[^>]*>\\s*<div class="site-shell"[^>]*>)~', static fn($m) => $m[1].'<span class="nx-page-mark">'.nx_route_icon($routeName).'</span>', $body, 1) ?? $body;
+    if ($routeName === 'method') {
+        $icons = ['research','network','pen','code','automation','book','check'];
+        $i = 0;
+        $body = preg_replace_callback('~<li><strong>~', static function($m) use (&$i,$icons) { return '<li><span class="nx-content-mark">'.nx_icon($icons[$i++]??'check').'</span><strong>'; }, $body) ?? $body;
+    }
 
     ?><!doctype html><html lang="<?= artful_locale() ?>"><head><?php artful_render_head($meta,$jsonLd); ?></head><body><?php require __DIR__ . '/header.php'; ?><main id="main-content" tabindex="-1"><?= $body ?></main><?php require __DIR__ . '/footer.php'; ?></body></html><?php
 }

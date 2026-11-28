@@ -4,6 +4,8 @@ declare(strict_types=1);
 /**
  * P6 SC-0011 — pôles Creative Studios (pluriel volontaire).
  */
+require_once __DIR__ . '/nx-shell.php';
+
 function artful_creative_studios_copy(): array
 {
     $locale = artful_locale();
@@ -64,8 +66,9 @@ function artful_creative_studios_section(bool $compact = false): string
     $copy = artful_creative_studios_copy();
     if ($compact) {
         $html = '<div class="creative-poles creative-poles--compact"><div class="creative-poles__grid">';
+        $icons = ['network','code','pen','edition','automation','film','education','book','research'];
         foreach ($copy['poles'] as $index => [$name, $desc]) {
-            $html .= '<article class="creative-pole"><span class="nx-pole-index" aria-hidden="true">' . sprintf('%02d', $index + 1) . '</span><h3>' . artful_e($name) . '</h3><p>' . artful_e($desc) . '</p></article>';
+            $html .= '<article class="creative-pole"><span class="nx-content-mark">' . nx_icon($icons[$index]) . '</span><span class="nx-pole-index" aria-hidden="true">' . sprintf('%02d', $index + 1) . '</span><h3>' . artful_e($name) . '</h3><p>' . artful_e($desc) . '</p></article>';
         }
         return $html . '</div></div>';
     }

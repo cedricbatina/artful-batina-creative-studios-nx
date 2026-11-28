@@ -4,6 +4,8 @@ declare(strict_types=1);
 /**
  * Page Technologies SC-0011 — domaines, expertise principale/complémentaire, chaîne données.
  */
+require_once __DIR__ . '/nx-shell.php';
+
 function artful_technologies_page(): string
 {
     $locale = artful_locale();
@@ -116,14 +118,16 @@ function artful_technologies_page(): string
 
     $html .= '<section class="section section--surface"><div class="site-shell"><h2 class="tech-section-title">' . artful_e($copy['pipeline_heading']) . '</h2>';
     $html .= '<p class="tech-pipeline-intro">' . artful_e($copy['pipeline_intro']) . '</p><ol class="tech-pipeline">';
-    foreach ($copy['pipeline'] as $step) {
-        $html .= '<li>' . artful_e($step) . '</li>';
+    $pipelineIcons = ['research','layers','database','code','automation','network','grid','globe'];
+    foreach ($copy['pipeline'] as $i => $step) {
+        $html .= '<li><span class="nx-content-mark">' . nx_icon($pipelineIcons[$i]) . '</span><span>' . artful_e($step) . '</span></li>';
     }
     $html .= '</ol></div></section>';
 
     $html .= '<section class="section"><div class="site-shell"><h2 class="tech-section-title">' . artful_e($copy['domains_heading']) . '</h2><div class="tech-domains">';
-    foreach ($copy['domains'] as [$domain, $items]) {
-        $html .= '<article class="tech-domain"><h3>' . artful_e($domain) . '</h3><ul class="tech-domain-list">';
+    $domainIcons = ['code','game','layers','database','automation','payment','edition','network','globe'];
+    foreach ($copy['domains'] as $i => [$domain, $items]) {
+        $html .= '<article class="tech-domain"><span class="nx-content-mark">' . nx_icon($domainIcons[$i]) . '</span><h3>' . artful_e($domain) . '</h3><ul class="tech-domain-list">';
         foreach ($items as $item) {
             $html .= '<li>' . artful_e($item) . '</li>';
         }
