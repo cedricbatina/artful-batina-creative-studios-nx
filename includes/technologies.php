@@ -22,6 +22,7 @@ function artful_technologies_page(): string
             'pipeline_heading' => 'Ce que le studio construit réellement',
             'pipeline_intro' => 'Au-delà du code : collecter, qualifier, structurer, traiter et valoriser les données jusqu’au produit numérique.',
             'domains_heading' => 'Technologies par domaine',
+            'pipeline_details' => ['Identifier les sources, les besoins et la qualité des contenus.', 'Définir les objets métier, les relations et les règles de gestion.', 'Organiser les référentiels, les index et les données multilingues.', 'Transformer, enrichir et contrôler les données par des traitements reproductibles.', 'Automatiser les opérations répétitives et intégrer une assistance IA adaptée.', 'Relier les applications, services externes et flux de données.', 'Concevoir les interfaces, plateformes et outils métier.', 'Publier, maintenir et faire évoluer les produits numériques.'],
             'pipeline' => [
                 'Collecte & qualification',
                 'Structuration & modélisation',
@@ -56,6 +57,7 @@ function artful_technologies_page(): string
             'pipeline_heading' => 'What the studio actually builds',
             'pipeline_intro' => 'Beyond code: collect, qualify, structure, process and valorise data into digital products.',
             'domains_heading' => 'Technologies by domain',
+            'pipeline_details' => ['Identify sources, requirements and content quality.', 'Define business objects, relationships and business rules.', 'Organise repositories, indexes and multilingual data.', 'Transform, enrich and validate data through reproducible processing.', 'Automate repetitive operations and integrate appropriate AI assistance.', 'Connect applications, external services and data flows.', 'Design interfaces, platforms and business tools.', 'Publish, maintain and evolve digital products.'],
             'pipeline' => [
                 'Collection & qualification',
                 'Structuring & modelling',
@@ -90,6 +92,7 @@ function artful_technologies_page(): string
             'pipeline_heading' => 'O que o estúdio constrói',
             'pipeline_intro' => 'Para além do código: recolher, qualificar, estruturar, tratar e valorizar dados até ao produto digital.',
             'domains_heading' => 'Tecnologias por domínio',
+            'pipeline_details' => ['Identificar fontes, necessidades e qualidade dos conteúdos.', 'Definir objetos de negócio, relações e regras de gestão.', 'Organizar repositórios, índices e dados multilingues.', 'Transformar, enriquecer e validar dados com tratamentos reproduzíveis.', 'Automatizar operações repetitivas e integrar assistência de IA adequada.', 'Ligar aplicações, serviços externos e fluxos de dados.', 'Conceber interfaces, plataformas e ferramentas de negócio.', 'Publicar, manter e evoluir os produtos digitais.'],
             'pipeline' => [
                 'Recolha & qualificação',
                 'Estruturação & modelação',
@@ -117,10 +120,10 @@ function artful_technologies_page(): string
     $html = '<section class="section section--surface"><div class="site-shell prose"><p class="tech-value-lead">' . artful_e($copy['value_lead']) . '</p></div></section>';
 
     $html .= '<section class="section section--surface"><div class="site-shell"><h2 class="tech-section-title">' . artful_e($copy['pipeline_heading']) . '</h2>';
-    $html .= '<p class="tech-pipeline-intro">' . artful_e($copy['pipeline_intro']) . '</p><ol class="tech-pipeline">';
+    $html .= '<p class="tech-pipeline-intro">' . artful_e($copy['pipeline_intro']) . '</p><ol class="tech-pipeline nx-tech-flow">';
     $pipelineIcons = ['research','layers','database','code','automation','network','grid','globe'];
     foreach ($copy['pipeline'] as $i => $step) {
-        $html .= '<li><span class="nx-content-mark">' . nx_icon($pipelineIcons[$i]) . '</span><span>' . artful_e($step) . '</span></li>';
+        $html .= '<li class="nx-tech-stage"><div class="nx-tech-stage-head"><span class="nx-content-mark" aria-hidden="true">' . nx_icon($pipelineIcons[$i]) . '</span><span class="nx-tech-stage-number" aria-hidden="true">' . sprintf('%02d', $i + 1) . '</span></div><h3>' . artful_e($step) . '</h3><p>' . artful_e($copy['pipeline_details'][$i]) . '</p></li>';
     }
     $html .= '</ol></div></section>';
 

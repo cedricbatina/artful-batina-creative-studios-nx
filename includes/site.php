@@ -302,7 +302,7 @@ function artful_render_head(array $meta, ?array $jsonLd = null): void
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/artful-nx.css')) ?>?v=nx01">
 <link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-shell-legacy.css')) ?>?v=nx12">
 <?php endif; ?>
-<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-accessibility.css')) ?>?v=nx15">
+<link rel="stylesheet" href="<?= artful_e(artful_asset('css/nx-accessibility.css')) ?>?v=nx16">
 <?php if ($jsonLd !== null): ?>
 <script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?></script>
 <?php endif;
