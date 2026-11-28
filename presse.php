@@ -59,7 +59,7 @@ $jsonLd = artful_schema_graph([
 <head><?php artful_render_head($meta, $jsonLd); ?></head>
 <body class="press-page">
 <?php require __DIR__ . '/includes/header.php'; ?>
-<main id="main-content"><?= $body ?></main>
+<main id="main-content" tabindex="-1"><?= $body ?></main>
 <?php require __DIR__ . '/includes/footer.php'; ?>
 </body>
 </html>

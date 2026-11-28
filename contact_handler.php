@@ -9,10 +9,10 @@ $m=[
 ][$lang];
 function out(bool $ok,string $message,int $code=200):never{http_response_code($code);echo json_encode($ok?['success'=>true,'message'=>$message]:['success'=>false,'errors'=>[$message]],JSON_UNESCAPED_UNICODE);exit;}
 if($_SERVER['REQUEST_METHOD']!=='POST'||strcasecmp($_SERVER['HTTP_X_REQUESTED_WITH']??'','XMLHttpRequest')!==0)out(false,$m['invalid'],403);
-if(!hash_equals($_SESSION['artful_csrf']??'',(string)($_POST['csrf_token']??''))||!empty($_POST['website']))out(false,$m['invalid'],403);
+if(empty($_SESSION['artful_csrf'])||!is_string($_POST['csrf_token']??null)||!hash_equals($_SESSION['artful_csrf'],$_POST['csrf_token'])||!empty($_POST['website']))out(false,$m['invalid'],403);
 if(time()-(int)($_SESSION['artful_contact_last']??0)<45)out(false,$m['wait'],429);
 $name=trim((string)($_POST['name']??''));$email=trim((string)($_POST['email']??''));$subject=trim((string)($_POST['subject']??''));$message=trim((string)($_POST['message']??''));$captcha=(int)($_POST['captcha']??0);
-if($name===''||!filter_var($email,FILTER_VALIDATE_EMAIL)||$subject===''||$message===''||!isset($_POST['rgpd']))out(false,$m['fields'],422);
+if(!in_array($_POST['motif']??'', ['presse','conference','partenariat','mission','formation','autre'],true)||strlen($name)>480||strlen($email)>190||strlen($subject)>720||strlen($message)>16000||$name===''||!filter_var($email,FILTER_VALIDATE_EMAIL)||$subject===''||$message===''||!isset($_POST['rgpd']))out(false,$m['fields'],422);
 if(!isset($_SESSION['captcha'])||$captcha!==(int)$_SESSION['captcha'])out(false,$m['captcha'],422);
 $clean=static fn(string $v):string=>str_replace(["\r","\n"],' ',strip_tags($v));
 $body="Language: {$lang}\nName: ".$clean($name)."\nOrganisation: ".$clean((string)($_POST['organisation']??''))."\nEmail: ".$clean($email)."\nPhone: ".$clean((string)($_POST['phone']??''))."\nType: ".$clean((string)($_POST['motif']??''))."\n\n".$message;

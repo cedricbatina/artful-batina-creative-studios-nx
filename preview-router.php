@@ -7,7 +7,9 @@ $root = __DIR__;
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $candidate = realpath($root . $path);
 
-if ($path !== '/' && $candidate !== false && is_file($candidate)) {
+if (preg_match('~^/(?:\\.|includes/|locales/|data/|vendor/|logs/|src/|scripts/.*\\.ps1$)~i', $path) || preg_match('~\\.(?:sql|docx|log)$~i', $path)) { http_response_code(403); return; }
+if ($path === '/sitemap.xml') { require $root . '/sitemap.php'; return; }
+if ($path !== '/' && $candidate !== false && str_starts_with($candidate, $root . DIRECTORY_SEPARATOR) && is_file($candidate)) {
     return false;
 }
 

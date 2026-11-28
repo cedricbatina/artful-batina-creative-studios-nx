@@ -93,3 +93,11 @@ Conserver une copie datée des fichiers remplacés avant intégration. En cas de
 ## Secrets
 
 Le ZIP ne contient ni `.env`, ni SQL, ni `.git`, ni credentials.
+
+## Livraison N.x.x — transfert manuel
+
+La version de préparation locale est `main`. Le workflow FTP automatique est suspendu; FileZilla reste la voie de publication décidée. Le workflow manuel ne transfère aucun fichier.
+
+Depuis un checkout local propre pour les fichiers suivis, exécuter `scripts/prepare-release.ps1 -Destination <nouveau dossier hors dépôt>`. Le dossier obtenu ne contient que les fichiers publics suivis et le .htaccess de production. Ne jamais transférer le dépôt complet ni supprimer les fichiers distants. Conserver une sauvegarde des fichiers distants remplacés; préserver .env, vendor, uploads, données et configuration serveur. Les sources CV Word restent privées. Si le CV anglais existe, le versionner sous cv-en.pdf avant de préparer la livraison.
+
+Avant transfert : lint PHP applicatif, smoke HTTP sur les 45 routes, sitemap, CV, 404, clavier, responsive et contrôle du formulaire sans envoi réel. Après transfert : mêmes vérifications en production, puis test de contact autorisé. La préparation ne vaut pas validation Quality.
